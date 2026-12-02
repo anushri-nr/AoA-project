@@ -11,6 +11,7 @@
 
   <modules>
     <module>cloud-task-assignment</module>
+    <module>test-suite-minimization</module>
   </modules>
 
   <properties>
