@@ -924,7 +924,7 @@ check, namely the tests of its two endpoints.
 The instance has $n = q$ requirements, $m = p$ tests and total size
 $N = \sum_i |S_i| = \sum_i \deg(v_i) = 2q$. It is built with one pass over the
 edge list, in $O(p + q)$ time, so the reduction is polynomial.
-Fig.~\ref{fig:reduction} shows an example; our implementation is
+Figure~\ref{fig:reduction} shows an example; our implementation is
 \texttt{VertexCoverReduction} in Appendix~\ref{app:code}.
 
 \begin{figure}[t]
@@ -1244,8 +1244,8 @@ $m = n$ & $N$ & $k$ & ms & $N$ & $k$ & ms \\
 \end{tabular}
 \end{table}
 
-Fig.~\ref{fig:runtime} and Table~\ref{tab:runtime} show the measurements, and
-Fig.~\ref{fig:ratio} the ratio of measured to modeled time. The agreement is
+Figure~\ref{fig:runtime} and Table~\ref{tab:runtime} show the measurements, and
+Figure~\ref{fig:ratio} the ratio of measured to modeled time. The agreement is
 good at larger sizes but not uniform. For the sparse family the ratio stays
 between 0.99 and 1.07 from $m = 4{,}000$ upward, but it is 1.2 to 4.1 below
 that size, where the runs take a fraction of a millisecond and fixed costs
@@ -1292,7 +1292,7 @@ All  & 60.8\% & 1.049 & 1.429 \\
 To measure solution quality we compared greedy with the exact optimum, computed
 by branch and bound, on 630 instances with $n = 60$ requirements,
 $m \in \{10, 15, \dots, 40\}$ tests and densities $p \in \{0.05, 0.10, 0.20\}$
-(30 instances per setting). Fig.~\ref{fig:quality} and
+(30 instances per setting). Figure~\ref{fig:quality} and
 Table~\ref{tab:quality} summarize the results. Greedy found an optimal suite
 in 61\% of the instances, used 4.9\% more tests than necessary on average, and
 was never worse than 1.43 times the optimum, well inside the guarantee of
@@ -2813,38 +2813,30 @@ of this project.
 \end{itemize}
 
 \subsection{Problem 2}
-The AI tool used for this work was Claude Opus 5.5 (Anthropic).
-
+\subsubsection{Tasks and Prompt Summaries}
+Claude Opus 5.5 (Anthropic) was used during
+development of this project.
 \begin{itemize}
-    \item \textbf{Prompt:} \texttt{Give suggestions for an NP-complete problem for Problem 2 that is not a standard textbook example, and recommend one.}
-    \item \textbf{Result:} Several candidates were compared (exam scheduling, facility placement, team formation, regression test-suite minimization), and regression test-suite minimization was chosen.
-
-    \item \textbf{Prompt:} \texttt{Abstract the problem in terms of sets and graphs.}
-    \item \textbf{Result:} Requirements were modeled as a universe $U$ and tests as subsets $S_i \subseteq U$, with optimization and decision versions and an equivalent bipartite-graph view.
-
-    \item \textbf{Prompt:} \texttt{Show a polynomial reduction from a known NP-complete problem and prove its correctness.}
-    \item \textbf{Result:} A reduction from \VC{} was constructed, with the correctness lemma and theorem, the proof of membership in NP, and the NP-completeness corollary.
-
-    \item \textbf{Prompt:} \texttt{Give a greedy algorithm that reasonably solves the problem and analyze its running time.}
-    \item \textbf{Result:} The greedy rule with gain counters and an inverted index was written as pseudocode, with a validity proof, the $O(km+N+n)$ running time and the $H(d)$ quality guarantee.
-
-    \item \textbf{Prompt:} \texttt{Suggest a step-by-step Java implementation plan using best practices.}
-    \item \textbf{Result:} A plan was created for the model classes, greedy and exact solvers, verifier, reduction, instance generator, unit tests, benchmarks and plots.
-
-    \item \textbf{Prompt:} \texttt{Use the benchmark data to create the runtime and quality figures.}
-    \item \textbf{Result:} A Python script fitted the model $a\cdot km + b\cdot(N+n)$ to the measured times and produced the runtime, ratio and quality figures.
-
-    \item \textbf{Prompt:} \texttt{Check whether the project satisfies all the requirements, including the bonus.}
-    \item \textbf{Result:} A checklist of the rubric items confirmed that the bonus was complete and listed the remaining write-up tasks.
-
-    \item \textbf{Prompt:} \texttt{Write the report section in IEEE format following our previous report.}
-    \item \textbf{Result:} The Problem 2 section was drafted with the problem, abstraction, reduction, proofs, greedy algorithm, running-time analysis and experiments.
-
-    \item \textbf{Prompt:} \texttt{Reframe the lemmas and theorems with simpler, clearer wording.}
-    \item \textbf{Result:} The lemmas, theorems and proofs were rewritten in plainer language, the definitions were stated as statements rather than questions, and the NP-completeness section was reordered so the reduction comes before the proof of membership in NP.
-
-    \item \textbf{Prompt:} \texttt{Combine both problem reports into one paper with the same structure.}
-    \item \textbf{Result:} The two reports were merged into a single IEEE conference paper with a shared introduction, conclusion, references and appendices.
+\item \textbf{Prompt (summary):} Give suggestions for an NP-complete problem for Problem 2 that is not a standard textbook example, and recommend one.\\
+\textbf{Result:} Several candidates were compared (exam scheduling, facility placement, team formation, regression test-suite minimization), and regression test-suite minimization was chosen.
+\item \textbf{Prompt (summary):} Abstract the problem in terms of sets and graphs.\\
+\textbf{Result:} Requirements were modeled as a universe $U$ and tests as subsets $S_i \subseteq U$, with optimization and decision versions and an equivalent bipartite-graph view.
+\item \textbf{Prompt (summary):} Show a polynomial reduction from a known NP-complete problem and prove its correctness.\\
+\textbf{Result:} A reduction from \VC{} was constructed, with the correctness lemma and theorem, the proof of membership in NP, and the NP-completeness corollary.
+\item \textbf{Prompt (summary):} Give a greedy algorithm that reasonably solves the problem and analyze its running time.\\
+\textbf{Result:} The greedy rule with gain counters and an inverted index was written as pseudocode, with a validity proof, the $O(km+N+n)$ running time and the $H(d)$ quality guarantee.
+\item \textbf{Prompt (summary):} Suggest a step-by-step Java implementation plan using best practices.\\
+\textbf{Result:} A plan was created for the model classes, greedy and exact solvers, verifier, reduction, instance generator, unit tests, benchmarks and plots.
+\item \textbf{Prompt (summary):} Use the benchmark data to create the runtime and quality figures.\\
+\textbf{Result:} A Python script fitted the model to the measured times and produced the runtime, ratio and quality figures.
+\item \textbf{Prompt (summary):} Check whether the project satisfies all the requirements, including the bonus.\\
+\textbf{Result:} A checklist of the rubric items confirmed that the bonus was complete and listed the remaining write-up tasks.
+\item \textbf{Prompt (summary):} Write the report section in IEEE format following our previous report.\\
+\textbf{Result:} The Problem 2 section was drafted with the problem, abstraction, reduction, proofs, greedy algorithm, running-time analysis and experiments.
+\item \textbf{Prompt (summary):} Reframe the lemmas and theorems with simpler, clearer wording.\\
+\textbf{Result:} The lemmas, theorems and proofs were rewritten in plainer language, the definitions were stated as statements rather than questions, and the NP-completeness section was reordered so the reduction comes before the proof of membership in NP.
+\item \textbf{Prompt (summary):} Combine both problem reports into one paper with the same structure.\\
+\textbf{Result:} The two reports were merged into a single IEEE conference paper with a shared introduction, conclusion, references and appendices.
 \end{itemize}
 
 \end{document}
