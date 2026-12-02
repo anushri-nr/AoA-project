@@ -35,7 +35,7 @@ mvn package
 java -jar cloud-task-assignment/target/cloud-task-assignment-1.0-SNAPSHOT.jar --self-test
 ```
 
-`mvn package` builds both modules. It also runs the 26 JUnit tests of `test-suite-minimization`; `cloud-task-assignment` has no JUnit/Surefire test classes. To build one module only, use `mvn -pl cloud-task-assignment package` or `mvn -pl test-suite-minimization package`.
+`mvn package` builds both modules. It also runs the 26 JUnit tests of `test-suite-minimization`. To build one module only, use `mvn -pl cloud-task-assignment package` or `mvn -pl test-suite-minimization package`.
 
 The explicit self-test command runs the worked example and 672 tiny cases against an exhaustive optimizer.
 
@@ -56,11 +56,6 @@ python3 analysis/analyze.py --input=results/default --output=analysis
 Use a new benchmark output directory to preserve the recorded `results/default` measurements. See the module's `BENCHMARK.md` for all parameters. The PDF and single-file LaTeX source are in the repository-root `report/` directory, outside the Java module, and their relative figure paths still work.
 
 ## Problem 2: Regression Test-Suite Minimization
-
-Given tests that each cover a set of requirements, choose the fewest tests that
-still cover every requirement. The decision version is NP-complete (reduction
-from Vertex Cover); this module implements a greedy heuristic, an exact
-baseline, the reduction, and benchmarks.
 
 ### Layout
 
